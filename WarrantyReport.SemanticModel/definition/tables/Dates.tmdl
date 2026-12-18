@@ -41,12 +41,14 @@ table Dates
 	partition Dates = calculated
 		mode: import
 		source =
+				VAR calendarStart =
+				    MIN ( MIN ( warranty_costs[posting_date] ), MIN ( MIN ( provision_movements[month] ), MIN ( budget[month] ) ) )
+				VAR calendarEnd =
+				    MAX ( MAX ( warranty_costs[posting_date] ), MAX ( MAX ( provision_movements[month] ), MAX ( budget[month] ) ) )
+				RETURN
 				ADDCOLUMNS (
-				    -- whole years covering every cost posting, so the calendar follows the data
-				    CALENDAR (
-				        DATE ( YEAR ( MIN ( warranty_costs[posting_date] ) ), 1, 1 ),
-				        DATE ( YEAR ( MAX ( warranty_costs[posting_date] ) ), 12, 31 )
-				    ),
+				    -- whole years covering every date in all three fact tables
+				    CALENDAR ( DATE ( YEAR ( calendarStart ), 1, 1 ), DATE ( YEAR ( calendarEnd ), 12, 31 ) ),
 				    "Year", YEAR ( [Date] ),
 				    "Month", FORMAT ( [Date], "yyyy-mm" ),
 				    "Month start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 )

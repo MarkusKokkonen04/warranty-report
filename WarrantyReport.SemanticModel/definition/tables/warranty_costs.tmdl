@@ -5,7 +5,11 @@ table warranty_costs
 		formatString: #,0 €
 		lineageTag: db073c70-cad8-5659-9225-4d4c30496158
 
-	measure 'Warranty costs YTD' = TOTALYTD ( [Warranty costs], Dates[Date] )
+	measure 'Warranty costs (clean)' = CALCULATE ( [Warranty costs], warranty_costs[Duplicate] = FALSE () )
+		formatString: #,0 €
+		lineageTag: ba3744ae-6926-59f5-90d1-444ba53bb412
+
+	measure 'Warranty costs YTD' = TOTALYTD ( [Warranty costs (clean)], Dates[Date] )
 		formatString: #,0 €
 		lineageTag: 75b1d2c5-582f-56b6-8ef9-0ab22b96f32a
 
@@ -33,7 +37,7 @@ table warranty_costs
 		formatString: #,0 €
 		lineageTag: 2f536cae-be09-58bb-bc49-5c383902e2ea
 
-	measure 'Costs YTD title' = "Warranty costs, " & YEAR ( MAX ( Dates[Date] ) ) & " year to date"
+	measure 'Costs YTD title' = "Costs excl. duplicates, " & YEAR ( MAX ( Dates[Date] ) ) & " YTD"
 		lineageTag: d9f283b9-1981-5427-a8b9-6ef6cebc4d5f
 
 	column cost_id

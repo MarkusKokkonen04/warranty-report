@@ -1,4 +1,4 @@
-expression DataFolder = "C:\Users\marku\OneDrive\Asiakirjat\claude vs code\warranty-report\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression DataFolder = "C:\warranty-report\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 0c4b875f-a28c-54f7-a3dd-085373f981b8
 
 	annotation PBI_ResultType = Text

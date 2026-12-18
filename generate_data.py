@@ -174,7 +174,8 @@ def make_budget(rng, installations, costs):
         for m in months:
             if month_start(inst.warranty_start) <= m <= month_start(inst.warranty_end):
                 active[(inst.company_id, m)] = active.get((inst.company_id, m), 0) + 1
-    real = costs[costs.error.isin(["", "wrong_wbs"])].cost_eur.sum()
+    # every real cost: wrong WBS and missing installation rows are real costs, duplicates are not
+    real = costs[costs.error != "duplicate"].cost_eur.sum()
     rate = real / sum(active.values())
 
     rows = []
@@ -210,7 +211,9 @@ def check_figures(tables):
     by_error = costs.groupby("error").cost_eur.agg(["count", "sum"])
     return {
         "Warranty costs total": costs.cost_eur.sum(),
-        "Warranty costs YTD Dec 2025": costs[costs.posting_date.dt.year == 2025].cost_eur.sum(),
+        # the report's YTD measure leaves duplicates out
+        "Warranty costs YTD Dec 2025 excl. duplicates":
+            costs[(costs.posting_date.dt.year == 2025) & (costs.error != "duplicate")].cost_eur.sum(),
         "Closing balance Dec 2025": mov[mov.month <= "2025-12-01"].amount_eur.sum(),
         "Closing balance Dec 2026": mov.amount_eur.sum(),
         "Missing installation rows / EUR": tuple(by_error.loc["missing_installation"]),

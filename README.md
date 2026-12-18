@@ -29,13 +29,25 @@ Simulation rules:
 
 A star schema: three fact tables (`warranty_costs`, `provision_movements`, `budget`) and three dimensions (`Dates`, `companies`, `installations`). All relationships are one-to-many with single-direction filtering. `installations` is not related to `companies`, so company filters reach the facts by one path only.
 
-The budget is set per company and month, not per product line. When a product line is selected, the budget and the variance are left blank, because there is no budget to compare that product line with:
+The budget is set per company and month, not per product line. When a product line is selected in the slicer or by clicking a bar, the budget and the variance are left blank, because there is no budget to compare that product line with:
 
 ```dax
-Budget = IF ( ISFILTERED ( installations[product_line] ), BLANK (), SUM ( budget[budget_eur] ) )
+Budget =
+IF (
+    ISFILTERED ( installations[product_line] )
+        || ISFILTERED ( warranty_costs[Product line] ),
+    BLANK (),
+    SUM ( budget[budget_eur] )
+)
 ```
 
-The calendar table covers whole years from the first to the last cost posting, so it follows the data.
+A duplicate is not a real cost, so the comparison with budget leaves the duplicate rows out, and the budget is built on the same basis. Wrong WBS and missing installation rows stay in: those costs happened, they were only posted to the wrong place.
+
+```dax
+Warranty costs (clean) = CALCULATE ( [Warranty costs], warranty_costs[Duplicate] = FALSE () )
+```
+
+The calendar table covers whole years from the first to the last date in any of the three fact tables, so a year with budget but no costs still shows.
 
 ![Model view](images/model.png)
 
@@ -49,7 +61,7 @@ CALCULATE (
 )
 ```
 
-Sums every provision movement up to the end of the selected month. Opening balance is the closing balance minus the period's movement, so in the total row of the roll-forward it is the balance before the first month shown: 0 € for the whole period, because the data starts in January 2024, and the closing balance of 2024 when 2025 is selected.
+Sums every provision movement up to the end of the selected month. Opening balance is the closing balance minus the period's movement. In the total row of the roll-forward it is therefore the balance before the first month shown. With no year selected that is 0 €, because the data starts in January 2024. With 2025 selected it is the closing balance of 2024.
 
 ```dax
 Warranty expense (P&L) = [Warranty costs] + [Provision movement]
@@ -78,6 +90,6 @@ Flags only the later of two identical rows, so a duplicated amount is not counte
 1. `pip install -r requirements.txt`
 2. `python generate_data.py` writes the five CSV files to `data/`.
 3. `python -m pytest` runs the tests. One of them checks the totals the report should show: warranty costs 3,600,969.35 EUR and provision balance 1,502,464.38 EUR at the end of 2026. The package versions are pinned, because NumPy does not promise the same random numbers across versions.
-4. Open `WarrantyReport.pbip` in Power BI Desktop (Windows). If the files are in another folder, change the `DataFolder` parameter (Transform data → Manage parameters) and refresh.
+4. Open `WarrantyReport.pbip` in Power BI Desktop (Windows). The report reads the CSV files from `C:\warranty-report\data`. Clone the repository there, or change the `DataFolder` parameter (Transform data → Manage parameters) and refresh.
 
 The report is saved as a Power BI project (`.pbip`), so the model (TMDL) and report pages are text files that can be read and compared in Git.

@@ -41,11 +41,11 @@
                       "Entity": "warranty_costs"
                     }
                   },
-                  "Property": "Warranty costs"
+                  "Property": "Warranty costs (clean)"
                 }
               },
-              "queryRef": "warranty_costs.Warranty costs",
-              "nativeQueryRef": "Warranty costs"
+              "queryRef": "warranty_costs.Warranty costs (clean)",
+              "nativeQueryRef": "Warranty costs (clean)"
             },
             {
               "field": {
@@ -133,7 +133,7 @@
             }
           },
           "selector": {
-            "metadata": "warranty_costs.Warranty costs"
+            "metadata": "warranty_costs.Warranty costs (clean)"
           }
         },
         {
@@ -170,7 +170,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Warranty costs vs budget by month'"
+                  "Value": "'Warranty costs (excl. duplicates) vs budget by month'"
                 }
               }
             }

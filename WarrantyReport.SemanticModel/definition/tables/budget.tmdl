@@ -1,7 +1,13 @@
 table budget
 	lineageTag: 2a98e079-2447-5e37-8804-109fa2cdb31e
 
-	measure Budget = IF ( ISFILTERED ( installations[product_line] ), BLANK (), SUM ( budget[budget_eur] ) )
+	measure Budget =
+			IF (
+			    ISFILTERED ( installations[product_line] )
+			        || ISFILTERED ( warranty_costs[Product line] ),
+			    BLANK (),
+			    SUM ( budget[budget_eur] )
+			)
 		formatString: #,0 €
 		lineageTag: 0e68eb32-dc53-57e1-b882-13aa99a33157
 
@@ -13,10 +19,10 @@ table budget
 		formatString: +0.0%;-0.0%;0.0%
 		lineageTag: 5c452b1a-f696-59c9-9e0b-5b78812d459a
 
-	measure 'Budget YTD title' = "Budget, " & YEAR ( MAX ( Dates[Date] ) ) & " year to date"
+	measure 'Budget YTD title' = "Budget, " & YEAR ( MAX ( Dates[Date] ) ) & " YTD"
 		lineageTag: c7ab4e13-d676-5ecf-a1b5-f453c9397655
 
-	measure 'Variance YTD title' = "Variance vs budget, " & YEAR ( MAX ( Dates[Date] ) ) & " year to date"
+	measure 'Variance YTD title' = "Variance vs budget, " & YEAR ( MAX ( Dates[Date] ) ) & " YTD"
 		lineageTag: 56cbe52e-a531-5c24-85f2-6bdb3527b4f6
 
 	column company_id
