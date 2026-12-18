@@ -10,7 +10,7 @@ All data is simulated with `generate_data.py`; the companies and installations a
 
 Simulation rules:
 
-- 80 installations are delivered in 2024–2025. The warranty starts on delivery and lasts 24 months.
+- 80 installations are delivered in 2024 and 2025. The warranty starts on delivery and lasts 24 months.
 - A provision of 2 % of the contract value is booked in the delivery month.
 - Warranty costs use the provision. Costs above the remaining provision are expensed directly.
 - Unused provision is released when the warranty ends.
@@ -39,7 +39,7 @@ The calendar table covers whole years from the first to the last cost posting, s
 
 ![Model view](images/model.png)
 
-## Key DAX
+## Main DAX measures
 
 ```dax
 Closing balance =
@@ -49,7 +49,7 @@ CALCULATE (
 )
 ```
 
-Sums every provision movement up to the end of the selected month.
+Sums every provision movement up to the end of the selected month. Opening balance is the closing balance minus the period's movement, so in the total row of the roll-forward it is the balance before the first month shown: 0 € for the whole period, because the data starts in January 2024, and the closing balance of 2024 when 2025 is selected.
 
 ```dax
 Warranty expense (P&L) = [Warranty costs] + [Provision movement]
