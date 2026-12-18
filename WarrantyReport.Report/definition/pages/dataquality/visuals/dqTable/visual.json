@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "dqTable",
+  "position": {
+    "x": 20,
+    "y": 205,
+    "z": 7000,
+    "width": 820,
+    "height": 505,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "cost_id"
+                }
+              },
+              "queryRef": "warranty_costs.cost_id",
+              "nativeQueryRef": "cost_id",
+              "displayName": "Cost ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "posting_date"
+                }
+              },
+              "queryRef": "warranty_costs.posting_date",
+              "nativeQueryRef": "posting_date",
+              "displayName": "Posting date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "installation_id"
+                }
+              },
+              "queryRef": "warranty_costs.installation_id",
+              "nativeQueryRef": "installation_id",
+              "displayName": "Installation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "wbs_element"
+                }
+              },
+              "queryRef": "warranty_costs.wbs_element",
+              "nativeQueryRef": "wbs_element",
+              "displayName": "WBS element"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "cost_eur"
+                }
+              },
+              "queryRef": "warranty_costs.cost_eur",
+              "nativeQueryRef": "cost_eur",
+              "displayName": "Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Error type"
+                }
+              },
+              "queryRef": "warranty_costs.Error type",
+              "nativeQueryRef": "Error type"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cost rows with data quality errors'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "hasErrorFilter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "warranty_costs"
+              }
+            },
+            "Property": "Has error"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "w",
+              "Entity": "warranty_costs",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "w"
+                          }
+                        },
+                        "Property": "Has error"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

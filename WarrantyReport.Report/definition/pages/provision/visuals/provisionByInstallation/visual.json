@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "provisionByInstallation",
+  "position": {
+    "x": 20,
+    "y": 490,
+    "z": 6000,
+    "width": 1240,
+    "height": 220,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "installations"
+                    }
+                  },
+                  "Property": "installation_id"
+                }
+              },
+              "queryRef": "installations.installation_id",
+              "nativeQueryRef": "installation_id",
+              "displayName": "Installation"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "installations"
+                    }
+                  },
+                  "Property": "warranty_end"
+                }
+              },
+              "queryRef": "installations.warranty_end",
+              "nativeQueryRef": "warranty_end",
+              "displayName": "Warranty end"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Additions"
+                }
+              },
+              "queryRef": "provision_movements.Additions",
+              "nativeQueryRef": "Additions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Usage"
+                }
+              },
+              "queryRef": "provision_movements.Usage",
+              "nativeQueryRef": "Usage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Closing balance"
+                }
+              },
+              "queryRef": "provision_movements.Closing balance",
+              "nativeQueryRef": "Closing balance"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Provision by installation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

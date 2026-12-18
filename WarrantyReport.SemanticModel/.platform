@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WarrantyReport"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "57dd0339-d8be-59ef-8b2f-c697758b9b4a"
+  }
+}

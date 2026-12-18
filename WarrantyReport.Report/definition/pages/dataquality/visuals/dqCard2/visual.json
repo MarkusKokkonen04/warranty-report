@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "dqCard2",
+  "position": {
+    "x": 860,
+    "y": 80,
+    "z": 6000,
+    "width": 405,
+    "height": 110,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Duplicate rows"
+                }
+              },
+              "queryRef": "warranty_costs.Duplicate rows",
+              "nativeQueryRef": "Duplicate rows",
+              "displayName": "Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Duplicate EUR"
+                }
+              },
+              "queryRef": "warranty_costs.Duplicate EUR",
+              "nativeQueryRef": "Duplicate EUR",
+              "displayName": "Amount"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Duplicate'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

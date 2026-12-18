@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "overviewSlicer1",
+  "position": {
+    "x": 850,
+    "y": 5,
+    "z": 2000,
+    "width": 200,
+    "height": 65,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "installations"
+                    }
+                  },
+                  "Property": "product_line"
+                }
+              },
+              "queryRef": "installations.product_line",
+              "nativeQueryRef": "product_line",
+              "displayName": "Product line"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "syncGroup": {
+      "groupName": "product_line",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
+  }
+}

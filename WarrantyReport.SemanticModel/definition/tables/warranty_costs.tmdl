@@ -1,0 +1,157 @@
+table warranty_costs
+	lineageTag: 15c320f2-d536-56ec-8f04-064d110905ee
+
+	measure 'Warranty costs' = SUM ( warranty_costs[cost_eur] )
+		formatString: #,0 €
+		lineageTag: db073c70-cad8-5659-9225-4d4c30496158
+
+	measure 'Warranty costs YTD' = TOTALYTD ( [Warranty costs], Dates[Date] )
+		formatString: #,0 €
+		lineageTag: 75b1d2c5-582f-56b6-8ef9-0ab22b96f32a
+
+	measure 'Missing installation rows' = CALCULATE ( COUNTROWS ( warranty_costs ), warranty_costs[Missing installation] = TRUE () )
+		formatString: #,0
+		lineageTag: d6db954b-dfd7-5bb8-98d9-e5513d820748
+
+	measure 'Wrong WBS rows' = CALCULATE ( COUNTROWS ( warranty_costs ), warranty_costs[Wrong WBS] = TRUE () )
+		formatString: #,0
+		lineageTag: ca406407-1b31-5bcb-a63f-e066e0f9089e
+
+	measure 'Duplicate rows' = CALCULATE ( COUNTROWS ( warranty_costs ), warranty_costs[Duplicate] = TRUE () )
+		formatString: #,0
+		lineageTag: 7f7dc916-c8a3-56da-b720-3d20c9f9ea52
+
+	measure 'Missing installation EUR' = CALCULATE ( [Warranty costs], warranty_costs[Missing installation] = TRUE () )
+		formatString: #,0 €
+		lineageTag: 87fc1db6-cd06-5235-883d-46cc78089019
+
+	measure 'Wrong WBS EUR' = CALCULATE ( [Warranty costs], warranty_costs[Wrong WBS] = TRUE () )
+		formatString: #,0 €
+		lineageTag: 6eddbbe2-da94-5844-95e3-83c0e0eb90e4
+
+	measure 'Duplicate EUR' = CALCULATE ( [Warranty costs], warranty_costs[Duplicate] = TRUE () )
+		formatString: #,0 €
+		lineageTag: 2f536cae-be09-58bb-bc49-5c383902e2ea
+
+	measure 'Costs YTD title' = "Warranty costs, " & YEAR ( MAX ( Dates[Date] ) ) & " year to date"
+		lineageTag: d9f283b9-1981-5427-a8b9-6ef6cebc4d5f
+
+	column cost_id
+		dataType: string
+		lineageTag: a17284a4-4473-5f1d-8bae-489db47c65a9
+		summarizeBy: none
+		sourceColumn: cost_id
+
+	column posting_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 04530680-c0ca-5417-a77a-6bb6e9451acf
+		summarizeBy: none
+		sourceColumn: posting_date
+
+	column company_id
+		dataType: string
+		lineageTag: a87d77ad-b43f-50e4-9f9a-de61367722e6
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column installation_id
+		dataType: string
+		lineageTag: 4ba14919-bd6d-5b0d-be6f-06aa2391b27d
+		summarizeBy: none
+		sourceColumn: installation_id
+
+	column wbs_element
+		dataType: string
+		lineageTag: a39d76c8-d3ff-56cc-ac48-df33205b3d70
+		summarizeBy: none
+		sourceColumn: wbs_element
+
+	column cost_type
+		dataType: string
+		lineageTag: f6003e03-38af-51e8-ba53-251559bc3fd8
+		summarizeBy: none
+		sourceColumn: cost_type
+
+	column cost_eur
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 1d60521c-909b-57ea-b300-c287fe9ebb17
+		summarizeBy: none
+		sourceColumn: cost_eur
+
+	column 'Missing installation' = ISBLANK ( RELATED ( installations[installation_id] ) )
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d507b73-b00b-5110-95be-bdc1e66ca74c
+		summarizeBy: none
+
+	column 'Wrong WBS' =
+			NOT warranty_costs[Missing installation]
+			    && warranty_costs[wbs_element] <> RELATED ( installations[wbs_element] )
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c7409437-c398-5176-8114-793e585ef1c9
+		summarizeBy: none
+
+	column Duplicate =
+			VAR thisId = warranty_costs[cost_id]
+			VAR inst = warranty_costs[installation_id]
+			VAR postingDate = warranty_costs[posting_date]
+			VAR costType = warranty_costs[cost_type]
+			VAR amount = warranty_costs[cost_eur]
+			RETURN
+			    -- an earlier row (smaller cost_id) with the same installation, date, type and amount
+			    COUNTROWS (
+			        FILTER (
+			            ALL (
+			                warranty_costs[cost_id], warranty_costs[installation_id],
+			                warranty_costs[posting_date], warranty_costs[cost_type], warranty_costs[cost_eur]
+			            ),
+			            warranty_costs[installation_id] = inst
+			                && warranty_costs[posting_date] = postingDate
+			                && warranty_costs[cost_type] = costType
+			                && warranty_costs[cost_eur] = amount
+			                && warranty_costs[cost_id] < thisId
+			        )
+			    ) > 0
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 62b60c69-ae1d-5b11-96d7-67b74f9d2f9e
+		summarizeBy: none
+
+	column 'Has error' = warranty_costs[Missing installation] || warranty_costs[Wrong WBS] || warranty_costs[Duplicate]
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4990e4c4-2637-5021-a1ec-08b99ad21df0
+		summarizeBy: none
+
+	column 'Error type' =
+			SWITCH (
+			    TRUE (),
+			    warranty_costs[Missing installation], "Missing installation",
+			    warranty_costs[Wrong WBS], "Wrong WBS",
+			    warranty_costs[Duplicate], "Duplicate"
+			)
+		dataType: string
+		lineageTag: 971dfa5d-ccb3-5634-b9ca-7e67f854f79d
+		summarizeBy: none
+
+	column 'Product line' = COALESCE ( RELATED ( installations[product_line] ), "Unassigned" )
+		dataType: string
+		lineageTag: 104f9dec-056d-5569-8a61-d6599f121b33
+		summarizeBy: none
+
+	partition warranty_costs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\warranty_costs.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"cost_id", type text}, {"posting_date", type date}, {"company_id", type text}, {"installation_id", type text}, {"wbs_element", type text}, {"cost_type", type text}, {"cost_eur", type number}}, "en-US"),
+				    #"Empty installation to null" = Table.ReplaceValue(#"Set data types", "", null, Replacer.ReplaceValue, {"installation_id"})
+				in
+				    #"Empty installation to null"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+relationship 7dc65db4-9064-56a9-8eda-ca576b0a5e9a
+	fromColumn: warranty_costs.posting_date
+	toColumn: Dates.Date
+
+relationship 32129772-a799-5eb2-8097-ac50127be242
+	fromColumn: provision_movements.month
+	toColumn: Dates.Date
+
+relationship a6aedd9a-b2f4-5fce-808e-7156bd147e29
+	fromColumn: budget.month
+	toColumn: Dates.Date
+
+relationship 7e281952-7c88-562f-93a9-1314d3e6b647
+	fromColumn: warranty_costs.company_id
+	toColumn: companies.company_id
+
+relationship 98475d97-8346-5656-8b12-c735664702d4
+	fromColumn: provision_movements.company_id
+	toColumn: companies.company_id
+
+relationship ddd7054c-2f9e-55de-a1f8-8726d607049e
+	fromColumn: budget.company_id
+	toColumn: companies.company_id
+
+relationship 7b30fd02-15b4-5d5f-ad9b-367c742dda34
+	fromColumn: warranty_costs.installation_id
+	toColumn: installations.installation_id
+
+relationship 82d3c69c-7fc5-58e7-b5b0-5147945140b6
+	fromColumn: provision_movements.installation_id
+	toColumn: installations.installation_id
+

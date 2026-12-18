@@ -1,0 +1,85 @@
+table provision_movements
+	lineageTag: 11c061f9-9654-5c31-bac8-d2ebae2c273e
+
+	measure 'Provision movement' = SUM ( provision_movements[amount_eur] )
+		formatString: #,0 €
+		lineageTag: 740dd381-b830-5635-a864-89d1deb733eb
+
+	measure Additions = CALCULATE ( [Provision movement], provision_movements[movement_type] = "Addition" )
+		formatString: #,0 €
+		lineageTag: 91c8ce5b-999d-5f66-9171-4fc558c66499
+
+	measure Usage = CALCULATE ( [Provision movement], provision_movements[movement_type] = "Usage" )
+		formatString: #,0 €
+		lineageTag: 01ded0f0-e959-52f8-bda2-0d74d84ab498
+
+	measure Release = CALCULATE ( [Provision movement], provision_movements[movement_type] = "Release" )
+		formatString: #,0 €
+		lineageTag: e630aeb6-af2b-54cb-b5f0-a817641bda9b
+
+	measure 'Closing balance' =
+			CALCULATE (
+			    [Provision movement],
+			    FILTER ( ALL ( Dates ), Dates[Date] <= MAX ( Dates[Date] ) )
+			)
+		formatString: #,0 €
+		lineageTag: ffbd8e5b-f691-54fc-8a75-5e7a5aba6040
+
+	measure 'Opening balance' = [Closing balance] - [Provision movement]
+		formatString: #,0 €
+		lineageTag: 9fc6d33a-f4b0-52e9-8a05-bc4d6285e142
+
+	measure 'Warranty expense (P&L)' = [Warranty costs] + [Provision movement]
+		formatString: #,0 €
+		lineageTag: 2a900900-8448-53cf-8af7-e19bcc8ad451
+
+	column movement_id
+		dataType: string
+		lineageTag: 4f902b9e-9147-5212-841d-d54609c11a0b
+		summarizeBy: none
+		sourceColumn: movement_id
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8f514274-23b6-5e6c-b023-a53a32cdaa37
+		summarizeBy: none
+		sourceColumn: month
+
+	column company_id
+		dataType: string
+		lineageTag: e0b2b8b3-c1e8-5cac-bbf5-6d2b1d433d04
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column installation_id
+		dataType: string
+		lineageTag: ac66549b-f351-55b2-a722-76a64cef8a97
+		summarizeBy: none
+		sourceColumn: installation_id
+
+	column movement_type
+		dataType: string
+		lineageTag: fabad65f-abec-5f23-9130-ef215907725b
+		summarizeBy: none
+		sourceColumn: movement_type
+
+	column amount_eur
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 68c16418-e05d-531a-9041-03890eef6fa7
+		summarizeBy: none
+		sourceColumn: amount_eur
+
+	partition provision_movements = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\provision_movements.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"movement_id", type text}, {"month", type date}, {"company_id", type text}, {"installation_id", type text}, {"movement_type", type text}, {"amount_eur", type number}}, "en-US")
+				in
+				    #"Set data types"
+
+	annotation PBI_ResultType = Table
+

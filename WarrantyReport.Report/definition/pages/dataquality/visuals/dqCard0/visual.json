@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "dqCard0",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 4000,
+    "width": 405,
+    "height": 110,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Missing installation rows"
+                }
+              },
+              "queryRef": "warranty_costs.Missing installation rows",
+              "nativeQueryRef": "Missing installation rows",
+              "displayName": "Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Missing installation EUR"
+                }
+              },
+              "queryRef": "warranty_costs.Missing installation EUR",
+              "nativeQueryRef": "Missing installation EUR",
+              "displayName": "Amount"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Missing installation'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

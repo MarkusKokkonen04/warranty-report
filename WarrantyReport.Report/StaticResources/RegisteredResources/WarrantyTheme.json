@@ -1,0 +1,16 @@
+{
+  "name": "Warranty",
+  "dataColors": [
+    "#1F4E79",
+    "#E07B39",
+    "#5B8E7D",
+    "#8C6BB1",
+    "#C9A227",
+    "#B04A5A",
+    "#4F9BD9",
+    "#7F7F7F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#1F4E79"
+}

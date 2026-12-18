@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "dqCard1",
+  "position": {
+    "x": 440,
+    "y": 80,
+    "z": 5000,
+    "width": 405,
+    "height": 110,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Wrong WBS rows"
+                }
+              },
+              "queryRef": "warranty_costs.Wrong WBS rows",
+              "nativeQueryRef": "Wrong WBS rows",
+              "displayName": "Rows"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "warranty_costs"
+                    }
+                  },
+                  "Property": "Wrong WBS EUR"
+                }
+              },
+              "queryRef": "warranty_costs.Wrong WBS EUR",
+              "nativeQueryRef": "Wrong WBS EUR",
+              "displayName": "Amount"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Wrong WBS'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

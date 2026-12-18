@@ -1,0 +1,53 @@
+table budget
+	lineageTag: 2a98e079-2447-5e37-8804-109fa2cdb31e
+
+	measure Budget = IF ( ISFILTERED ( installations[product_line] ), BLANK (), SUM ( budget[budget_eur] ) )
+		formatString: #,0 €
+		lineageTag: 0e68eb32-dc53-57e1-b882-13aa99a33157
+
+	measure 'Budget YTD' = TOTALYTD ( [Budget], Dates[Date] )
+		formatString: #,0 €
+		lineageTag: 4ecb1977-b781-5745-98ee-cc616b939f33
+
+	measure 'Variance YTD %' = DIVIDE ( [Warranty costs YTD] - [Budget YTD], [Budget YTD] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 5c452b1a-f696-59c9-9e0b-5b78812d459a
+
+	measure 'Budget YTD title' = "Budget, " & YEAR ( MAX ( Dates[Date] ) ) & " year to date"
+		lineageTag: c7ab4e13-d676-5ecf-a1b5-f453c9397655
+
+	measure 'Variance YTD title' = "Variance vs budget, " & YEAR ( MAX ( Dates[Date] ) ) & " year to date"
+		lineageTag: 56cbe52e-a531-5c24-85f2-6bdb3527b4f6
+
+	column company_id
+		dataType: string
+		lineageTag: b7eb32e6-c843-5937-bb3f-5ab6a266f2ac
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1d362f8c-dd89-50a0-962c-8549e26c0f10
+		summarizeBy: none
+		sourceColumn: month
+
+	column budget_eur
+		dataType: double
+		formatString: #,0 €
+		lineageTag: fa5e7922-2d24-5df2-abe8-92b628a9c772
+		summarizeBy: none
+		sourceColumn: budget_eur
+
+	partition budget = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\budget.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"company_id", type text}, {"month", type date}, {"budget_eur", type number}}, "en-US")
+				in
+				    #"Set data types"
+
+	annotation PBI_ResultType = Table
+

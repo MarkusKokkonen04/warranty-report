@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "provisionMatrix",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 4000,
+    "width": 760,
+    "height": 400,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dates"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Dates.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Opening balance"
+                }
+              },
+              "queryRef": "provision_movements.Opening balance",
+              "nativeQueryRef": "Opening balance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Additions"
+                }
+              },
+              "queryRef": "provision_movements.Additions",
+              "nativeQueryRef": "Additions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Usage"
+                }
+              },
+              "queryRef": "provision_movements.Usage",
+              "nativeQueryRef": "Usage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Release"
+                }
+              },
+              "queryRef": "provision_movements.Release",
+              "nativeQueryRef": "Release"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Closing balance"
+                }
+              },
+              "queryRef": "provision_movements.Closing balance",
+              "nativeQueryRef": "Closing balance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "provision_movements"
+                    }
+                  },
+                  "Property": "Warranty expense (P&L)"
+                }
+              },
+              "queryRef": "provision_movements.Warranty expense (P&L)",
+              "nativeQueryRef": "Warranty expense (P&L)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dates"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Provision roll-forward by month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+table Dates
+	lineageTag: c741ad15-fbcd-5db3-8c43-05f822b63d1f
+	dataCategory: Time
+
+	column Date
+		isNameInferred
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isKey
+		lineageTag: a948b9c2-5496-551f-89f7-ff291428cdeb
+		summarizeBy: none
+		isDataTypeInferred
+		sourceColumn: [Date]
+
+	column Year
+		isNameInferred
+		dataType: int64
+		formatString: 0
+		lineageTag: e8bf6490-7f32-5c62-a0b0-8c66835b1b24
+		summarizeBy: none
+		isDataTypeInferred
+		sourceColumn: [Year]
+
+	column Month
+		isNameInferred
+		dataType: string
+		lineageTag: 1944f1e7-68e8-5a83-849d-a9cd53c1fea9
+		summarizeBy: none
+		isDataTypeInferred
+		sourceColumn: [Month]
+
+	column 'Month start'
+		isNameInferred
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 6c5fd192-fdf6-5327-a557-21315a59b210
+		summarizeBy: none
+		isDataTypeInferred
+		sourceColumn: [Month start]
+
+	partition Dates = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    -- whole years covering every cost posting, so the calendar follows the data
+				    CALENDAR (
+				        DATE ( YEAR ( MIN ( warranty_costs[posting_date] ) ), 1, 1 ),
+				        DATE ( YEAR ( MAX ( warranty_costs[posting_date] ) ), 12, 31 )
+				    ),
+				    "Year", YEAR ( [Date] ),
+				    "Month", FORMAT ( [Date], "yyyy-mm" ),
+				    "Month start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 )
+				)
+

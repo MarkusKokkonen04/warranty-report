@@ -1,0 +1,33 @@
+table companies
+	lineageTag: 3f204f15-ab5c-5985-8920-5ceb5804e4dc
+
+	column company_id
+		dataType: string
+		lineageTag: cdcc5c90-5139-5950-af7c-c51a751e3bfc
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column company_name
+		dataType: string
+		lineageTag: c6c57dca-29f7-5f07-8bf1-8664c7515859
+		summarizeBy: none
+		sourceColumn: company_name
+
+	column country
+		dataType: string
+		lineageTag: 921cfb98-791d-52b4-ab2c-7e67a5854d2d
+		summarizeBy: none
+		sourceColumn: country
+
+	partition companies = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\companies.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"company_id", type text}, {"company_name", type text}, {"country", type text}}, "en-US")
+				in
+				    #"Set data types"
+
+	annotation PBI_ResultType = Table
+

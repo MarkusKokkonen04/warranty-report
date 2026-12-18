@@ -1,0 +1,67 @@
+table installations
+	lineageTag: 759c5f62-eb15-5cb7-b19d-a984d4123db8
+
+	column installation_id
+		dataType: string
+		lineageTag: 4b5bcb60-013c-5dda-abd6-81ea48502d00
+		summarizeBy: none
+		sourceColumn: installation_id
+
+	column company_id
+		dataType: string
+		lineageTag: 4ed23560-8cb0-59e6-9464-139a67c4df12
+		summarizeBy: none
+		sourceColumn: company_id
+
+	column product_line
+		dataType: string
+		lineageTag: c3dc1e50-7428-5587-989b-570b9569ce78
+		summarizeBy: none
+		sourceColumn: product_line
+
+	column delivery_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d7c627ed-d561-5fa4-8554-cc3ed39ce898
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+	column warranty_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 68714d48-59fa-54ac-a7f7-81492cd4f784
+		summarizeBy: none
+		sourceColumn: warranty_start
+
+	column warranty_end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5b3891ac-8fa1-5460-897a-2a127ebddf0a
+		summarizeBy: none
+		sourceColumn: warranty_end
+
+	column contract_value_eur
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 6fff69a6-707c-542c-9125-ab662ae33657
+		summarizeBy: none
+		sourceColumn: contract_value_eur
+
+	column wbs_element
+		dataType: string
+		lineageTag: 4a277043-e17a-5aa7-916e-423a7d5ef35a
+		summarizeBy: none
+		sourceColumn: wbs_element
+
+	partition installations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\installations.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Set data types" = Table.TransformColumnTypes(#"Promoted headers", {{"installation_id", type text}, {"company_id", type text}, {"product_line", type text}, {"delivery_date", type date}, {"warranty_start", type date}, {"warranty_end", type date}, {"contract_value_eur", type number}, {"wbs_element", type text}}, "en-US")
+				in
+				    #"Set data types"
+
+	annotation PBI_ResultType = Table
+
